@@ -8,9 +8,11 @@ type EmailDetails = {
   replyTo?: string;
 };
 
-let transporter: nodemailer.Transporter | null = null;
+type NotificationTransporter = ReturnType<typeof nodemailer.createTransport>;
 
-function getTransporter(): nodemailer.Transporter {
+let transporter: NotificationTransporter | null = null;
+
+function getTransporter(): NotificationTransporter {
   if (transporter) return transporter;
 
   const host = process.env.SMTP_HOST;
