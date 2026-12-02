@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import newsPDCampImg from "@assets/optimized/pd-camp.webp";
 import octoberPdDayCampImg from "@assets/optimized/pd-day-camp-oct-26.webp";
+import portugalChallengeCupImg from "@assets/optimized/challenge-cup-march-2027.webp";
 import newsDiagoImg from "@assets/Ginga_Diago_1782776302853.jpeg";
 import turfNewsImg from "@assets/optimized/turf-rental-wide.webp";
 import newsCoachImg from "@assets/Ginga_News_ND_with_Coach_Raf_Amora_FC_1773867574215.jpeg";
@@ -116,6 +117,20 @@ export const useAdminStore = create<AdminState>((set) => ({
     { id: "m5", title: "Diago Delgado Returns Home to Train with Ginga", category: "Interviews", type: "photo", image: newsDiagoImg },
   ],
   news: [
+    {
+      id: "n11",
+      title: "Ginga 2015 & 2016 Teams Set to Compete in Portugal’s Prestigious Challenge Cup in March 2027",
+      date: "Dec 2, 2026",
+      excerpt: "Ginga Soccer Academy’s 2015 and 2016 squads will travel to Portugal in March 2027 to compete in the Challenge Cup—testing their skills against top European academies including FC Porto, SL Benfica, Sporting CP, and Atlético Madrid.",
+      content: `Ginga Soccer Academy is proud to announce that our 2015 and 2016 teams will be traveling to Portugal in March 2027 to compete in the renowned Challenge Cup.
+
+Organized through our official partner Challenge Cup Tournaments, this elite international competition brings together some of the biggest youth academies in Europe. Regular participating clubs include Portuguese powerhouses FC Porto, SL Benfica, Sporting CP, SC Braga, Vitória SC, FC Famalicão, Rio Ave FC, and Boavista FC, alongside major international clubs such as Atlético Madrid, Sevilla FC, Real Betis, Rayo Vallecano, RC Celta Vigo, RC Deportivo Coruña, Blackburn Rovers, and Norwich City.
+
+Competing in the Challenge Cup gives our athletes direct exposure to high-level European tempo, tactical discipline, and international competition—reinforcing Ginga’s commitment to building legitimate pathways into European football.
+
+Stay tuned for roster updates, training camp prep, and fundraising details leading up to March 2027.`,
+      image: portugalChallengeCupImg,
+    },
     {
       id: "n10",
       title: "Ginga PD Day Camp — October 26: Sign Up Now",
