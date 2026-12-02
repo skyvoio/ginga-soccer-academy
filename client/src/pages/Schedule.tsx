@@ -1,96 +1,21 @@
 import { motion } from "framer-motion";
 import { Clock, MapPin, AlertCircle } from "lucide-react";
+import {
+  trainingSchedule2027,
+  trainingSessionTypes,
+  type TrainingSessionType,
+} from "@/data/trainingSchedule2027";
 
-interface ScheduleSlot {
-  time: string;
-  program: string;
-  type: "private" | "group" | "camp" | "open";
-  notes?: string;
-}
-
-interface DaySchedule {
-  day: string;
-  slots: ScheduleSlot[];
-}
-
-const schedule: DaySchedule[] = [
-  {
-    day: "MONDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "3:00 PM - 5:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "5:00 PM - 6:30 PM", program: "Group Session", type: "group", notes: "2017–2018" },
-      { time: "6:30 PM - 8:00 PM", program: "Group Session", type: "group", notes: "2015–2016" },
-    ],
-  },
-  {
-    day: "TUESDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "3:00 PM - 5:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "5:00 PM - 7:00 PM", program: "Finishing / Shooting", type: "group" },
-    ],
-  },
-  {
-    day: "WEDNESDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "3:00 PM - 5:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "5:00 PM - 6:30 PM", program: "Group Session", type: "group", notes: "2009–2011" },
-      { time: "6:30 PM - 8:00 PM", program: "Group Session", type: "group", notes: "2015–2016" },
-    ],
-  },
-  {
-    day: "THURSDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "3:00 PM - 5:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "5:00 PM - 6:30 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "6:30 PM - 8:00 PM", program: "Group Session", type: "group", notes: "2012–2014" },
-    ],
-  },
-  {
-    day: "FRIDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "3:00 PM - 5:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "5:00 PM - 6:30 PM", program: "Group Session", type: "group", notes: "2009–2011" },
-      { time: "6:30 PM - 8:00 PM", program: "Group Session", type: "group", notes: "2015–2016" },
-    ],
-  },
-  {
-    day: "SATURDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-    ],
-  },
-  {
-    day: "SUNDAY",
-    slots: [
-      { time: "11:00 AM - 1:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-      { time: "1:00 PM - 3:00 PM", program: "Private Session", type: "private", notes: "By appointment" },
-    ],
-  },
-];
-
-const typeColors: Record<string, string> = {
-  private: "border-amber-500/50 bg-amber-500/5 text-amber-500",
-  group: "border-blue-500/50 bg-blue-500/5 text-blue-400",
-  camp: "border-purple-500/50 bg-purple-500/5 text-purple-400",
-  open: "border-neutral-500/50 bg-neutral-500/5 text-neutral-400",
+const typeColors: Record<TrainingSessionType, string> = {
+  skills: "border-blue-500/50 bg-blue-500/5 text-blue-400",
+  shooting: "border-amber-500/50 bg-amber-500/5 text-amber-500",
+  gingafit: "border-purple-500/50 bg-purple-500/5 text-purple-400",
 };
 
-const typeDots: Record<string, string> = {
-  private: "bg-amber-500",
-  group: "bg-blue-500",
-  camp: "bg-purple-500",
-  open: "bg-neutral-500",
+const typeDots: Record<TrainingSessionType, string> = {
+  skills: "bg-blue-500",
+  shooting: "bg-amber-500",
+  gingafit: "bg-purple-500",
 };
 
 export default function Schedule() {
@@ -105,7 +30,7 @@ export default function Schedule() {
             transition={{ duration: 0.8 }}
           >
             <p className="text-amber-500 text-xs font-bold tracking-[0.3em] mb-4 font-display">
-              WEEKLY TIMETABLE
+              2027 WEEKLY TIMETABLE
             </p>
             <h1
               className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-display"
@@ -114,8 +39,8 @@ export default function Schedule() {
               SCHEDULE
             </h1>
             <p className="mt-6 text-neutral-400 text-lg max-w-2xl">
-              Plan your training week. All sessions take place at our Kitchener
-              facility.
+              Explore the 2027 Ginga Training Programs. Contact us to register
+              and confirm current pricing.
             </p>
           </motion.div>
         </div>
@@ -124,10 +49,7 @@ export default function Schedule() {
       <section className="pb-8 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center gap-6 mb-12">
-            {[
-              { type: "private", label: "Private" },
-              { type: "group", label: "Group" },
-            ].map((item) => (
+            {trainingSessionTypes.map((item) => (
               <div key={item.type} className="flex items-center gap-2 text-xs text-neutral-400">
                 <div className={`w-2 h-2 rounded-full ${typeDots[item.type]}`} />
                 {item.label}
@@ -139,8 +61,8 @@ export default function Schedule() {
 
       <section className="pb-24 px-6">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-4">
-            {schedule.map((day, dayIndex) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {trainingSchedule2027.map((day, dayIndex) => (
               <motion.div
                 key={day.day}
                 initial={{ opacity: 0, y: 20 }}
@@ -152,25 +74,21 @@ export default function Schedule() {
               >
                 <div className="p-4 border-b border-white/5">
                   <h3 className="text-xs font-bold tracking-[0.2em] text-white font-display">
-                    {day.day}
+                    {day.day.toUpperCase()}
                   </h3>
                 </div>
                 <div className="p-3 flex flex-col gap-2">
-                  {day.slots.map((slot, slotIndex) => (
+                  {day.sessions.map((session, sessionIndex) => (
                     <div
-                      key={slotIndex}
-                      className={`p-3 border ${typeColors[slot.type]} transition-all duration-300`}
+                      key={`${session.program}-${session.time}-${sessionIndex}`}
+                      className={`p-3 border ${typeColors[session.type]} transition-all duration-300`}
                     >
                       <p className="text-[10px] font-mono opacity-70 mb-1 flex items-center gap-1">
                         <Clock size={9} />
-                        {slot.time}
+                        {session.time}
                       </p>
-                      <p className="text-xs font-bold">{slot.program}</p>
-                      {slot.notes && (
-                        <p className="text-[10px] opacity-50 mt-1">
-                          {slot.notes}
-                        </p>
-                      )}
+                      <p className="text-xs font-bold">{session.program}</p>
+                      <p className="text-[10px] opacity-50 mt-1">{session.audience}</p>
                     </div>
                   ))}
                 </div>
@@ -206,7 +124,7 @@ export default function Schedule() {
                   IMPORTANT NOTICE
                 </h3>
                 <p className="text-neutral-400 text-sm leading-relaxed">
-                  Schedule is subject to change during camp weeks (March, August, December). Private sessions are available by appointment only. Please contact{" "}
+                  This is the 2027 weekly training schedule. Private sessions remain available by appointment, and other program dates may vary. Please contact{" "}
                   <a href="mailto:info@gingasoccer.ca" className="text-amber-500 hover:text-amber-400 transition-colors">
                     info@gingasoccer.ca
                   </a>{" "}

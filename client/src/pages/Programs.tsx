@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ChevronRight, Clock, Users, Dumbbell, MapPin, Calendar } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { trainingSchedule2027 } from "@/data/trainingSchedule2027";
 import privateSessionImg from "@assets/optimized/private-session.webp";
 import marchCampImg from "@assets/Ginga_March_Break_Camp_3_1773782160547.jpeg";
 import turfRentalImg from "@assets/optimized/turf-rental.webp";
@@ -50,9 +51,9 @@ const programs: Program[] = [
     category: "CAMPS",
     title: "PD Day Camps",
     price: "$150 + Tax",
-    details: "May 29 · Jun 26",
+    details: "2027 dates to be announced",
     description:
-      "Full-day PD Day training camps for motivated young players. Available dates: May 29, 2026 and June 26, 2026. Space is limited — register early to secure your spot.",
+      "Full-day PD Day training camps for motivated young players. Contact us for 2027 dates and registration details.",
     icon: Calendar,
     image: marchCampImg,
   },
@@ -61,9 +62,9 @@ const programs: Program[] = [
     category: "CAMPS",
     title: "Summer Camp",
     price: "$500 + Tax / wk",
-    details: "Aug 3–7 · 10–14 · 17–21 · 24–28",
+    details: "2027 dates to be announced",
     description:
-      "Weekly intensive summer camps throughout August. Available weeks: Aug 3–7, Aug 10–14, Aug 17–21, Aug 24–28. Book all 4 weeks and get 1 week FREE, or book 3 weeks and save $150.",
+      "Weekly intensive summer camps throughout August. Contact us for the 2027 schedule. Book all 4 weeks and get 1 week FREE, or book 3 weeks and save $150.",
     icon: Calendar,
     image: summerCampImg,
   },
@@ -144,6 +145,59 @@ export default function Programs() {
               matches your ambition.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="pb-12 px-6" data-testid="section-2027-weekly-training">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+            <div>
+              <p className="text-amber-500 text-xs font-bold tracking-[0.3em] mb-3 font-display">
+                OPEN FOR REGISTRATION
+              </p>
+              <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight font-display">
+                2027 Weekly Training
+              </h2>
+              <p className="text-neutral-400 text-sm mt-3">
+                Contact us for current pricing and to register for a session.
+              </p>
+            </div>
+            <a
+              href="mailto:info@gingasoccer.ca?subject=2027%20Ginga%20Training%20Programs%20Registration"
+              className="inline-flex items-center justify-center gap-2 border border-amber-500/50 text-amber-500 px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] hover:bg-amber-500 hover:text-black transition-colors"
+              data-testid="link-register-2027-training"
+            >
+              Email to Register <ChevronRight size={14} />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {trainingSchedule2027.map((day) => (
+              <div
+                key={day.day}
+                className="bg-[#171717] border border-white/5 p-5"
+                data-testid={`program-schedule-${day.day.toLowerCase()}`}
+              >
+                <h3 className="text-xs font-bold tracking-[0.2em] text-white font-display mb-4">
+                  {day.day.toUpperCase()}
+                </h3>
+                <div className="space-y-3">
+                  {day.sessions.map((session) => (
+                    <div
+                      key={`${session.program}-${session.time}`}
+                      className="border-l-2 border-amber-500/60 pl-3 py-1"
+                    >
+                      <p className="text-xs text-neutral-400 font-mono flex items-center gap-2">
+                        <Clock size={12} /> {session.time}
+                      </p>
+                      <p className="text-sm text-white font-semibold mt-1">
+                        {session.program} <span className="text-neutral-400 font-normal">· {session.audience}</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

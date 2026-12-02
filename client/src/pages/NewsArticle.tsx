@@ -131,13 +131,21 @@ export default function NewsArticle() {
   return (
     <div className="bg-[#0a0a0a] min-h-screen pt-20">
       {/* Hero image */}
-      <div className="relative w-full h-[40vh] md:h-[55vh] overflow-hidden">
+      <div
+        className={`relative w-full h-[40vh] md:h-[55vh] overflow-hidden ${
+          article.imageFit === "contain" ? "bg-[#0a0a0a]" : ""
+        }`}
+      >
         <img
           src={article.image}
           alt={article.title}
-          className="w-full h-full object-cover object-top"
+          className={`w-full h-full ${
+            article.imageFit === "contain" ? "object-contain" : "object-cover object-top"
+          }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent" />
+        {article.imageFit !== "contain" && (
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent" />
+        )}
       </div>
 
       {/* Article body */}
@@ -205,10 +213,10 @@ export default function NewsArticle() {
           {/* CTA */}
           <div className="mt-14 pt-10 border-t border-white/5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <a
-              href="mailto:info@gingasoccer.ca"
+              href={article.ctaHref || "mailto:info@gingasoccer.ca"}
               className="inline-flex items-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 text-black px-8 py-4 font-bold uppercase tracking-[0.15em] text-sm hover:from-amber-400 hover:to-amber-500 transition-all duration-300"
             >
-              Contact Us for More Info
+              {article.ctaLabel || "Contact Us for More Info"}
             </a>
             <Link
               href="/news"

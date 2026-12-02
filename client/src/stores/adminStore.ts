@@ -2,6 +2,7 @@ import { create } from "zustand";
 import newsPDCampImg from "@assets/optimized/pd-camp.webp";
 import octoberPdDayCampImg from "@assets/optimized/pd-day-camp-oct-26.webp";
 import portugalChallengeCupImg from "@assets/optimized/challenge-cup-march-2027.webp";
+import gingaTrainingPrograms2027Img from "@assets/optimized/ginga-training-programs-2027.webp";
 import newsDiagoImg from "@assets/Ginga_Diago_1782776302853.jpeg";
 import turfNewsImg from "@assets/optimized/turf-rental-wide.webp";
 import newsCoachImg from "@assets/Ginga_News_ND_with_Coach_Raf_Amora_FC_1773867574215.jpeg";
@@ -44,6 +45,9 @@ export interface NewsPost {
   excerpt: string;
   content: string;
   image: string;
+  imageFit?: "cover" | "contain";
+  ctaHref?: string;
+  ctaLabel?: string;
   link?: string;
 }
 
@@ -117,6 +121,34 @@ export const useAdminStore = create<AdminState>((set) => ({
     { id: "m5", title: "Diago Delgado Returns Home to Train with Ginga", category: "Interviews", type: "photo", image: newsDiagoImg },
   ],
   news: [
+    {
+      id: "n12",
+      title: "2027 Ginga Training Programs Schedule Now Open for Registration",
+      date: "Dec 2, 2026",
+      excerpt: "Registration is now open for the 2027 Ginga Training Programs. Weekly Skills, GingaFit, and Shooting sessions run Monday, Tuesday, and Thursday in Kitchener-Waterloo.",
+      content: `Registration is now open for the 2027 Ginga Training Programs at the Ginga Elite Training Facility in Kitchener-Waterloo.
+
+### Monday
+
+• **Skills** — 5:00–6:30 PM — 2018/2019
+
+### Tuesday
+
+• **Skills** — 5:00–6:30 PM — 2015/2017
+• **GingaFit** — 6:30–7:30 PM — Ages 7–15
+
+### Thursday
+
+• **Shooting** — 5:00–6:30 PM — Ages 9–14
+• **Skills** — 6:30–8:00 PM — 2012/2014
+• **Skills** — 8:00–9:30 PM — 2009/2011
+
+To register and confirm current pricing, email info@gingasoccer.ca.`,
+      image: gingaTrainingPrograms2027Img,
+      imageFit: "contain",
+      ctaHref: "mailto:info@gingasoccer.ca?subject=2027%20Ginga%20Training%20Programs%20Registration",
+      ctaLabel: "Email to Register",
+    },
     {
       id: "n11",
       title: "Ginga 2015 & 2016 Teams Set to Compete in Portugal’s Prestigious Challenge Cup in March 2027",
